@@ -7,7 +7,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
-import org.bukkit.World;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.serialization.ConfigurationSerialization;
 import org.bukkit.event.EventHandler;
@@ -27,28 +26,19 @@ import at.jojokobi.blockykingdom.entities.Airhead;
 import at.jojokobi.blockykingdom.entities.DeathAngel;
 import at.jojokobi.blockykingdom.entities.EliteGoblin;
 import at.jojokobi.blockykingdom.entities.FlyingSheep;
-import at.jojokobi.blockykingdom.entities.FlyingSheepType;
 import at.jojokobi.blockykingdom.entities.Ghost;
-import at.jojokobi.blockykingdom.entities.GhostType;
 import at.jojokobi.blockykingdom.entities.Goblin;
 import at.jojokobi.blockykingdom.entities.GoblinBoss;
 import at.jojokobi.blockykingdom.entities.SlimeTrap;
 import at.jojokobi.blockykingdom.entities.Slimerer;
 import at.jojokobi.blockykingdom.entities.StoneBeetle;
 import at.jojokobi.blockykingdom.entities.ZombieBoss;
-import at.jojokobi.blockykingdom.entities.ZombieBossType;
 import at.jojokobi.blockykingdom.entities.kingdomvillagers.Archer;
-import at.jojokobi.blockykingdom.entities.kingdomvillagers.ArcherType;
-import at.jojokobi.blockykingdom.entities.kingdomvillagers.GolemKnightType;
 import at.jojokobi.blockykingdom.entities.kingdomvillagers.Healer;
-import at.jojokobi.blockykingdom.entities.kingdomvillagers.HealerType;
 import at.jojokobi.blockykingdom.entities.kingdomvillagers.Knight;
-import at.jojokobi.blockykingdom.entities.kingdomvillagers.KnightType;
 import at.jojokobi.blockykingdom.entities.kingdomvillagers.QuestVillager;
 import at.jojokobi.blockykingdom.entities.kingdomvillagers.Recruiter;
-import at.jojokobi.blockykingdom.entities.kingdomvillagers.RecruiterType;
 import at.jojokobi.blockykingdom.entities.kingdomvillagers.Trader;
-import at.jojokobi.blockykingdom.entities.kingdomvillagers.TraderType;
 import at.jojokobi.blockykingdom.generation.ArcherHouse;
 import at.jojokobi.blockykingdom.generation.ArcherTower;
 import at.jojokobi.blockykingdom.generation.Castle;
@@ -148,7 +138,6 @@ import at.jojokobi.blockykingdom.summoning.ZombieBossPattern;
 import at.jojokobi.mcutil.ChatInputHandler;
 import at.jojokobi.mcutil.JojokobiUtilPlugin;
 import at.jojokobi.mcutil.dimensions.DimensionHandler;
-import at.jojokobi.mcutil.entity.CustomEntity;
 import at.jojokobi.mcutil.entity.EntityHandler;
 import at.jojokobi.mcutil.entity.spawns.CustomEntitySpawnData;
 import at.jojokobi.mcutil.entity.spawns.CustomEntitySpawner;
@@ -220,11 +209,7 @@ public class BlockyKingdomPlugin extends JavaPlugin implements Listener{
 		//Input Handler
 		inputHandler = new ChatInputHandler(this);
 		Bukkit.getPluginManager().registerEvents(inputHandler, this);
-		//GUI Handler
-//		guiHandler = new InventoryGUIHandler(this);
-//		Bukkit.getPluginManager().registerEvents(guiHandler, this);
 		//Kingdoms
-//		kingdomHandler = new KingdomHandler();
 		Bukkit.getPluginManager().registerEvents(KingdomHandler.getInstance(), this);
 		KingdomHandler.getInstance().onEnable();
 		KingdomChestLockHandler lockHandler = new KingdomChestLockHandler(this);
@@ -251,48 +236,8 @@ public class BlockyKingdomPlugin extends JavaPlugin implements Listener{
 		registerSkill(new KeepInventorySkill());
 		registerSkill(new AdrenalineSkill());
 		registerSkill(new MiningSenseSkill());
-		
-//		Bukkit.getPluginManager().registerEvents(climbing, this);
-//		Bukkit.getPluginManager().registerEvents(gills, this);
-//		Bukkit.getPluginManager().registerEvents(rage, this);
-//		Bukkit.getPluginManager().registerEvents(heaviness, this);
-//		Bukkit.getPluginManager().registerEvents(punch, this);
-//		Bukkit.getPluginManager().registerEvents(invisibility, this);
-//		Bukkit.getPluginManager().registerEvents(wallJump, this);
-//		Bukkit.getPluginManager().registerEvents(stompAttack, this);
-//		Bukkit.getPluginManager().registerEvents(poison, this);
-//		Bukkit.getPluginManager().registerEvents(vitality, this);
-//		Bukkit.getPluginManager().registerEvents(leech, this);
-//		Bukkit.getPluginManager().registerEvents(crawling, this);
-//		Bukkit.getPluginManager().registerEvents(hunger, this);
-//		Bukkit.getPluginManager().registerEvents(aim, this);
-//		Bukkit.getPluginManager().registerEvents(steal, this);
-//		Bukkit.getPluginManager().registerEvents(teleport, this);
-//		
-//		SkillHandler.getInstance().addItem(gills);
-//		SkillHandler.getInstance().addItem(rage);
-//		SkillHandler.getInstance().addItem(climbing);
-//		SkillHandler.getInstance().addItem(heaviness);
-//		SkillHandler.getInstance().addItem(punch);
-//		SkillHandler.getInstance().addItem(invisibility);
-//		SkillHandler.getInstance().addItem(wallJump);
-//		SkillHandler.getInstance().addItem(stompAttack);
-//		SkillHandler.getInstance().addItem(poison);
-//		SkillHandler.getInstance().addItem(vitality);
-//		SkillHandler.getInstance().addItem(leech);
-//		SkillHandler.getInstance().addItem(crawling);
-//		SkillHandler.getInstance().addItem(hunger);
-//		SkillHandler.getInstance().addItem(aim);
-//		SkillHandler.getInstance().addItem(steal);
-//		SkillHandler.getInstance().addItem(teleport);
 
 		EntityHandler entityHandler = util.getEntityHandler();
-		entityHandler.addLegacySaveFolder(new EntityHandler.LegacySaveFolder("blockykingdom" + File.separator + "entities") {
-			@Override
-			public CustomEntity<?> getStandardInstance(World world) {
-				return null;
-			}
-		});
 		//Actions
 		PlayerActionHandler playerActionHandler = new PlayerActionHandler(this, entityHandler, util.getGuiHandler(), inputHandler);
 		Bukkit.getPluginManager().registerEvents(playerActionHandler, this);
@@ -349,28 +294,7 @@ public class BlockyKingdomPlugin extends JavaPlugin implements Listener{
 //				return null;
 //			}
 //		};
-		
-		//AIs
-//		AIHandler.addAIController(GhostThrowAI.getInstance());
-//		AIHandler.addAIController(KingdomDefenderAI.getInstance());
-//		AIHandler.addAIController(FlyingSheepAI.getInstance());
-//		AIHandler.addAIController(DeathAngelAI.getInstance());
-//		AIHandler.addAIController(SlimererAI.getInstance());
-//		AIHandler.addAIController(SlimeTrapAI.getInstance());
-//		AIHandler.addAIController(ZombieBossAI.getInstance());
-//		AIHandler.addAIController(AirheadAI.getInstance());
-		
-		//Entity types
-		entityHandler.getHandler().addItem(ZombieBossType.getInstance());
-		entityHandler.getHandler().addItem(GhostType.getInstance());
-		entityHandler.getHandler().addItem(KnightType.getInstance());
-		entityHandler.getHandler().addItem(ArcherType.getInstance());
-		entityHandler.getHandler().addItem(TraderType.getInstance());
-		entityHandler.getHandler().addItem(HealerType.getInstance());
-		entityHandler.getHandler().addItem(RecruiterType.getInstance());
-		entityHandler.getHandler().addItem(FlyingSheepType.getInstance());
-		entityHandler.getHandler().addItem(GolemKnightType.getInstance());
-		
+
 		Bukkit.getPluginManager().registerEvents(new MonsterUpgradeHandler(entityHandler), this);
 		
 		CustomSpawnsHandler.getInstance().addItem(new FunctionSpawn (Goblin.GOBLIN_SPAWN_KEY, l -> new Goblin(l, null)));

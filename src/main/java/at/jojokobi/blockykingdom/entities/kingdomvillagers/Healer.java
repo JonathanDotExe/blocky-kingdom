@@ -40,7 +40,7 @@ public class Healer extends KingdomVillager<Villager> implements Attacker, Targe
 	public static final int HEALER_PRICE = 7500;
 
 	public Healer(Location place, EntityHandler handler, Random random) {
-		super(place, handler, random, HealerType.getInstance());
+		super(place, handler, random);
 		setPrice(HEALER_PRICE);
 		//Approach other villagers
 		addEntityTask(new VillagerFollowTask());

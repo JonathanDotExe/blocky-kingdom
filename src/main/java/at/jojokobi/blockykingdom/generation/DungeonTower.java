@@ -224,8 +224,7 @@ public class DungeonTower extends Structure{
 			else {
 				place.add(0, 3, 0);
 				ZombieBoss boss = new ZombieBoss(place, handler);
-				boss.setSave(true);
-				handler.addEntity(boss);
+				handler.addSavedEntity(boss);
 			}
 			
 		}

@@ -53,8 +53,7 @@ public class Slimerer extends CustomEntity<ArmorStand> implements Attacker, Targ
 	private HealthAccessor health;
 
 	public Slimerer(Location place, EntityHandler handler) {
-		super(place, handler, null);
-//		setAi(SlimererAI.getInstance());
+		super(place, handler);
 		setDespawnTicks(10000);
 		
 		LootInventory loot = new LootInventory();

@@ -28,7 +28,7 @@ public class GolemKnight extends WarriorVillager<IronGolem> {
 	public static final int GOLEM_KNIGHT_PRICE = 10000;
 
 	public GolemKnight(Location place, EntityHandler handler, Random random) {
-		super(place, handler, random, null);
+		super(place, handler, random);
 		setPrice(GOLEM_KNIGHT_PRICE);
 		//Attack
 		addEntityTask(new VillagerFollowTask());

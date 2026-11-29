@@ -22,7 +22,7 @@ import at.jojokobi.mcutil.item.ItemUtil;
 public class Recruiter extends ShopVillager<Villager>{
 
 	public Recruiter(Location place, EntityHandler handler, Random random) {
-		super(place, handler, random, RecruiterType.getInstance());
+		super(place, handler, random);
 	}
 	
 	public Recruiter(Location place, EntityHandler handler) {

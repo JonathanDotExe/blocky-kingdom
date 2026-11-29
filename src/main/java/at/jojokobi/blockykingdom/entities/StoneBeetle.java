@@ -41,7 +41,7 @@ public class StoneBeetle extends CustomEntity<ArmorStand>{
 	}
 	
 	public StoneBeetle(Location place, EntityHandler handler) {
-		super(place, handler, null);
+		super(place, handler);
 		addEntityTask(new RidingTask());
 		addEntityTask(new RandomTask(7));
 		addComponent(new HealthComponent(new PseudoHealthAccessor(30)));

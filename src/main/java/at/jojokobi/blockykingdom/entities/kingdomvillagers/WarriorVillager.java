@@ -17,14 +17,13 @@ import at.jojokobi.blockykingdom.kingdoms.KingdomHandler;
 import at.jojokobi.blockykingdom.kingdoms.KingdomState;
 import at.jojokobi.mcutil.entity.Attacker;
 import at.jojokobi.mcutil.entity.CustomEntity;
-import at.jojokobi.mcutil.entity.CustomEntityType;
 import at.jojokobi.mcutil.entity.EntityHandler;
 import at.jojokobi.mcutil.entity.Targeter;
 
 public abstract class WarriorVillager<T extends LivingEntity> extends KingdomVillager<T> implements Targeter, Attacker{
 
-	public WarriorVillager(Location place, EntityHandler handler, Random random, CustomEntityType<?> type) {
-		super(place, handler, random, type);
+	public WarriorVillager(Location place, EntityHandler handler, Random random) {
+		super(place, handler, random);
 	}
 	
 	@Override

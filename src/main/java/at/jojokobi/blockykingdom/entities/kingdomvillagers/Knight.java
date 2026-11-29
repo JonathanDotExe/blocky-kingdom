@@ -34,7 +34,7 @@ public class Knight extends WarriorVillager<Villager>{
 
 
 	public Knight(Location place, EntityHandler handler, Random random) {
-		super(place, handler, random, KnightType.getInstance());
+		super(place, handler, random);
 		setPrice(KNIGHT_PRICE);
 		//Attack
 		addEntityTask(new VillagerFollowTask());

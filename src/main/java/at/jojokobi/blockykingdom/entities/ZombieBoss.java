@@ -45,7 +45,7 @@ public class ZombieBoss extends CustomEntity<Zombie> implements Attacker, Target
 	private int attackState = 0;
 
 	public ZombieBoss(Location place, EntityHandler handler) {
-		super(place, handler, ZombieBossType.getInstance());
+		super(place, handler);
 		setDespawnTicks(-1);
 //		setAi(ZombieBossAI.getInstance());
 		LootInventory loot = new LootInventory();

@@ -42,7 +42,7 @@ public class EliteGoblin extends CustomEntity<Zombie> implements Attacker{
 	public static final NamespacedEntry ELITE_GOBLIN_SPAWN_KEY = new NamespacedEntry(BlockyKingdomPlugin.BLOCKY_KINGDOM_NAMESPACE, "elite_goblin");
 
 	public EliteGoblin(Location place, EntityHandler handler) {
-		super(place, handler, null);
+		super(place, handler);
 		setDespawnTicks(5000);
 		
 		LootInventory loot = new LootInventory ();

@@ -28,7 +28,7 @@ import at.jojokobi.mcutil.entity.ai.RidingTask;
 public class FlyingSheep extends CustomEntity<Sheep>{
 
 	public FlyingSheep(Location place, EntityHandler handler) {
-		super(place, handler, FlyingSheepType.getInstance());
+		super(place, handler);
 		setDespawnTicks(-1);
 		addEntityTask(new RidingTask());
 	}
@@ -87,11 +87,6 @@ public class FlyingSheep extends CustomEntity<Sheep>{
 	@Override
 	protected double getFlySpeed() {
 		return 0.5;
-	}
-	
-	@Override
-	public void legacyParseData(Element element) {
-		super.legacyParseData(element);
 	}
 	
 	public static FlyingSheep deserialize (Map<String, Object> map) {

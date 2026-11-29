@@ -42,8 +42,8 @@ public class OracleFigure extends PlaceableItem{
 		ShapedRecipe recipe = new ShapedRecipe (new NamespacedKey(plugin, getIdentifier()), createItem());
 		recipe.shape("WBL", "SBS", "SSS");
 		recipe.setIngredient('S', Material.STONE);
-		recipe.setIngredient('W', Material.WATER);
-		recipe.setIngredient('L', Material.LAVA);
+		recipe.setIngredient('W', Material.WATER_BUCKET);
+		recipe.setIngredient('L', Material.LAVA_BUCKET);
 		recipe.setIngredient('B', Material.SNOW_BLOCK);
 		
 		

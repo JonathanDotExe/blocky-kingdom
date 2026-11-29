@@ -37,7 +37,7 @@ public class Farmer extends KingdomVillager<Villager> {
 	static final List<Material> CROP_BLOCKS = Arrays.asList(Material.CARROTS, Material.BEETROOTS, Material.POTATOES, Material.WHEAT);
 	
 	public Farmer(Location place, EntityHandler handler, Random random) {
-		super(place, handler, random, RecruiterType.getInstance());
+		super(place, handler, random);
 		//Peaceful AI
 		addEntityTask(new VillagerFollowTask());
 		addEntityTask(new ReturnToSpawnAtNightTask());

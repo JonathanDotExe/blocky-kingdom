@@ -43,7 +43,7 @@ public class Goblin extends CustomEntity<Zombie> implements Attacker{
 	public static final NamespacedEntry GOBLIN_SPAWN_KEY = new NamespacedEntry(BlockyKingdomPlugin.BLOCKY_KINGDOM_NAMESPACE, "goblin");
 
 	public Goblin(Location place, EntityHandler handler) {
-		super(place, handler, null);
+		super(place, handler);
 		setDespawnTicks(5000);
 		LootInventory loot = new LootInventory ();
 		loot.addItem(new LootItem(0.7, ItemHandler.getItemStack(GoblinSkin.class), 1, 2));

@@ -25,8 +25,7 @@ import at.jojokobi.mcutil.entity.ai.AttackTask;
 public class SlimeTrap extends CustomEntity<Slime> implements Targeter, Attacker {
 	
 	public SlimeTrap(Location place, EntityHandler handler) {
-		super(place, handler, null);
-//		setAi(SlimeTrapAI.getInstance());
+		super(place, handler);
 		addEntityTask(new AttackTask(Player.class));
 	}
 

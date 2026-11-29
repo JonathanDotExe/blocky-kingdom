@@ -31,7 +31,6 @@ import at.jojokobi.blockykingdom.kingdoms.RandomWordGenerator;
 import at.jojokobi.blockykingdom.players.StatHandler;
 import at.jojokobi.blockykingdom.players.Statable;
 import at.jojokobi.mcutil.entity.CustomEntity;
-import at.jojokobi.mcutil.entity.CustomEntityType;
 import at.jojokobi.mcutil.entity.EntityHandler;
 import at.jojokobi.mcutil.entity.EntityMapData;
 
@@ -59,8 +58,8 @@ public abstract class KingdomVillager<T extends LivingEntity> extends CustomEnti
 	private int level = 1;
 	private int xp = 0;
 
-	public KingdomVillager(Location place, EntityHandler handler, Random random, CustomEntityType<?> type) {
-		super(place, handler, type);
+	public KingdomVillager(Location place, EntityHandler handler, Random random) {
+		super(place, handler);
 		name = new RandomWordGenerator().generateWord(random, 2, 10);
 		setDespawnTicks(5000);
 	}
@@ -87,7 +86,7 @@ public abstract class KingdomVillager<T extends LivingEntity> extends CustomEnti
 	public void loop() {
 		super.loop();
 		if (getEntity().isDead()) {
-			System.out.println("Villager was killed: " + name + ": " + getEntity().getLocation());
+			System.out.println("Villager was killed: " + name + ": " + getEntity().getLocation() + "/Health " + getEntity().getHealth() + "/" + isSave());
 		}
 		//Reload logic
 		if (reloadTime > 0) {
@@ -280,25 +279,6 @@ public abstract class KingdomVillager<T extends LivingEntity> extends CustomEnti
 		}
 
 	}
-
-	@Override
-	public void legacySaveData(Element element, Document document) {
-		super.legacySaveData(element, document);
-		// Name
-		Element name = document.createElement(NAME_TAG);
-		name.setTextContent(this.name);
-		element.appendChild(name);
-		// Kingdom Point
-		if (kingdomPoint != null) {
-			Element kingdom = document.createElement(KINGDOM_TAG);
-			kingdomPoint.saveToXML(kingdom, document);
-			element.appendChild(kingdom);
-		}
-		//Happiness
-		Element happiness = document.createElement(HAPPINESS_TAG);
-		happiness.setTextContent(this.happiness + "");
-		element.appendChild(happiness);
-	}
 	
 	@Override
 	protected EntityMapData saveData() {
@@ -318,32 +298,6 @@ public abstract class KingdomVillager<T extends LivingEntity> extends CustomEnti
 		//Reload Time
 		map.put(RELOAD_TIME_TAG, reloadTime);
 		return new EntityMapData(map);
-	}
-
-	@Override
-	public void legacyParseData(Element element) {
-		super.legacyParseData(element);
-		// Name
-		Node name = element.getElementsByTagName(NAME_TAG).item(0);
-		if (name != null) {
-			this.name = name.getTextContent();
-		}
-		// Kingdom Point
-		Node kingdom = element.getElementsByTagName(KINGDOM_TAG).item(0);
-		if (kingdom != null && kingdom.getNodeType() == Node.ELEMENT_NODE) {
-			KingdomPoint point = KingdomPoint.fromXML((Element) kingdom);
-			point.addVillager(this);
-		}
-		//Happiness
-		Node happiness = element.getElementsByTagName(HAPPINESS_TAG).item(0);
-		if (happiness != null) {
-			try {
-				this.happiness = Double.parseDouble(happiness.getTextContent());
-			}
-			catch (NumberFormatException e) {
-				e.printStackTrace();
-			}
-		}
 	}
 
 	public double getHappiness() {

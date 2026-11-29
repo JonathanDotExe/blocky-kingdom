@@ -45,7 +45,7 @@ public class QuestVillager extends KingdomVillager<Villager>{
 	private Map<UUID, Long> lastQuestTimes = new HashMap<> ();
 	
 	public QuestVillager(Location place, EntityHandler handler, Random random) {
-		super(place, handler, random, null);
+		super(place, handler, random);
 		questSeed = random.nextLong();
 		//Peaceful AI
 		addEntityTask(new VillagerFollowTask());

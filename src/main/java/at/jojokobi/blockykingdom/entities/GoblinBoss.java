@@ -1,5 +1,6 @@
 package at.jojokobi.blockykingdom.entities;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -48,7 +49,7 @@ public class GoblinBoss extends CustomEntity<Zombie> implements Attacker {
 	private LootInventory loot = new LootInventory();
 
 	public GoblinBoss(Location place, EntityHandler handler) {
-		super(place, handler, null);
+		super(place, handler);
 		addComponent(new HealthComponent(new RealHealthAccessor()));
 		addComponent(new BossBarComponent("Goblin Boss", BarColor.GREEN, BarStyle.SEGMENTED_10));
 		loot.addItem(new LootItem(1, new ItemStack(Material.EMERALD), 1, 5));
@@ -76,7 +77,7 @@ public class GoblinBoss extends CustomEntity<Zombie> implements Attacker {
 		ItemStack helmet = new ItemStack(Material.IRON_HOE);
 		ItemMeta meta = helmet.getItemMeta();
 		CustomModelDataComponent customModel = meta.getCustomModelDataComponent();
-		customModel.setFloats(List.of(6.0f));
+		customModel.setFloats(Arrays.asList(6.0f));
 		meta.setCustomModelDataComponent(customModel);
 		meta.setUnbreakable(true);
 		helmet.setItemMeta(meta);

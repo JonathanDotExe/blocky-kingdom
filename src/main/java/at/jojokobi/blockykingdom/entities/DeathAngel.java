@@ -49,7 +49,7 @@ public class DeathAngel extends CustomEntity<Stray> implements Attacker, Targete
 	private final LootInventory loot = new LootInventory();
 
 	public DeathAngel(Location place, EntityHandler handler) {
-		super(place, handler, null);
+		super(place, handler);
 		setDespawnTicks(2500);
 		loot.addItem(new LootItem(1, ItemHandler.getItemStack(BlockyKingdomPlugin.BLOCKY_KINGDOM_NAMESPACE, CloudParticle.IDENTIFIER), 1, 3));
 		loot.addItem(new LootItem(0.05, ItemHandler.getItemStack(BlockyKingdomPlugin.BLOCKY_KINGDOM_NAMESPACE, Cloud.IDENTIFIER), 1, 1));

@@ -35,7 +35,7 @@ public class Ghost extends CustomEntity<Skeleton> implements Attacker{
 	
 
 	public Ghost(Location place, EntityHandler handler) {
-		super(place, handler, GhostType.getInstance());
+		super(place, handler);
 		setDespawnTicks(5000);
 		
 		LootInventory loot = new LootInventory();

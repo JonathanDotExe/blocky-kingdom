@@ -34,7 +34,7 @@ public class Archer extends WarriorVillager<Villager> {
 	public static final NamespacedEntry ARCHER_SPAWN_KEY = new NamespacedEntry(BlockyKingdomPlugin.BLOCKY_KINGDOM_NAMESPACE, "archer");
 
 	public Archer(Location place, EntityHandler handler, Random random) {
-		super(place, handler, random, ArcherType.getInstance());
+		super(place, handler, random);
 		setPrice(ARCHER_PRICE);
 		//Attack
 		addEntityTask(new VillagerFollowTask());

@@ -53,8 +53,6 @@ import at.jojokobi.mcutil.loot.LootItem;
 
 public class Airhead extends CustomEntity<Skeleton> implements Attacker, Targeter{
 	
-//	private static final int MAX_ATTACK_STATE = 5;
-	
 	private static final int SPAWN_DEATH_ANGELS = 1;
 	private static final int SHOOT_THUNDER = 2;
 	private static final int SHOOT_WIND = 4;
@@ -65,7 +63,7 @@ public class Airhead extends CustomEntity<Skeleton> implements Attacker, Targete
 	private int attackState = 0;
 	
 	public Airhead(Location place, EntityHandler handler) {
-		super(place, handler, null);
+		super(place, handler);
 		setDespawnTicks(10000);
 		loot.addItem(new LootItem(1, ItemHandler.getCustomItem(Sunglasses.class).createItem(), 1, 1));
 		loot.addItem(new LootItem(1, ItemHandler.getCustomItem(FrozenLightning.class).createItem(), 1, 2));

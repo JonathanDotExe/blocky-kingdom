@@ -109,24 +109,8 @@ public class Trader extends ShopVillager<Villager>{
 	}
 
 	public Trader(Location place, EntityHandler handler, Random random) {
-		super(place, handler, random, TraderType.getInstance());
+		super(place, handler, random);
 		List<Buyable> offers = getOffers();
-//		offers.add(new BuyableItemStack(new ItemStack(Material.BREAD, 5), 1000, 0));
-//		offers.add(new BuyableItemStack(new ItemStack(Material.COOKED_BEEF, 5), 2000, 5));
-//		offers.add(new BuyableItemStack(new ItemStack(Material.IRON_PICKAXE, 1), 1000, 8));
-//		offers.add(new BuyableItemStack(new ItemStack(Material.IRON_SWORD, 1), 1000, 8));
-//		offers.add(new BuyableItemStack(ItemHandler.getItemStack(BlockyKingdomPlugin.BLOCKY_KINGDOM_NAMESPACE, Katana.IDENTIFIER), 1500, 8));
-//		offers.add(new BuyableItemStack(ItemHandler.getItemStack(BlockyKingdomPlugin.BLOCKY_KINGDOM_NAMESPACE, Dagger.IDENTIFIER), 1000, 8));
-//		offers.add(new BuyableItemStack(ItemHandler.getItemStack(BlockyKingdomPlugin.BLOCKY_KINGDOM_NAMESPACE, Hammer.IDENTIFIER), 2000, 10));
-//		offers.add(new BuyableItemStack(ItemHandler.getItemStack(BlockyKingdomPlugin.BLOCKY_KINGDOM_NAMESPACE, GrapplingHook.IDENTIFIER), 2000, 10));
-//		offers.add(new BuyableSkillPoint());
-//		offers.add(new BuyableItemStack(ItemHandler.getItemStack(BlockyKingdomPlugin.BLOCKY_KINGDOM_NAMESPACE, DiamondKatana.IDENTIFIER), 20000, 20));
-//		offers.add(new BuyableItemStack(new ItemStack(Material.ENDER_PEARL, 1), 2000, 15));
-//		offers.add(new BuyableItemStack(new ItemStack(Material.SADDLE, 1), 10000, 15));
-//		offers.add(new BuyableItemStack(new ItemStack(Material.NAME_TAG, 1), 2000, 15));
-//		offers.add(new BuyableItemStack(ItemHandler.getItemStack(BlockyKingdomPlugin.BLOCKY_KINGDOM_NAMESPACE, MagicTorch.IDENTIFIER), 2000, 10));
-//		offers.add(new BuyableItemStack(ItemHandler.getItemStack(BlockyKingdomPlugin.BLOCKY_KINGDOM_NAMESPACE, CursedFigure.IDENTIFIER), 2000, 15));
-//		offers.add(new BuyableItemStack(ItemHandler.getItemStack(BlockyKingdomPlugin.BLOCKY_KINGDOM_NAMESPACE, EconomicFigure.IDENTIFIER), 2000, 10));
 		offers.add(createOffer(random, 1));
 	}
 	
