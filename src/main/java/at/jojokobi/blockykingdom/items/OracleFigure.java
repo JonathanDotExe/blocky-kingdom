@@ -1,9 +1,12 @@
 package at.jojokobi.blockykingdom.items;
 
+import at.jojokobi.blockykingdom.kingdoms.KingdomHandler;
+import at.jojokobi.blockykingdom.kingdoms.KingdomPoint;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -34,17 +37,18 @@ public class OracleFigure extends PlaceableItem{
 		setMaterial(ITEM);
 		setRotation(Rotation.CARDINAL);
 		ItemHandler.addCustomItem(this);
-		Bukkit.getScheduler().runTask(plugin, () -> registerRecipe());
+		Bukkit.getScheduler().runTask(plugin, this::registerRecipe);
 	}
 	
 	@Override
 	public Recipe getRecipe() {
 		ShapedRecipe recipe = new ShapedRecipe (new NamespacedKey(plugin, getIdentifier()), createItem());
-		recipe.shape("WBL", "SBS", "SSS");
+		recipe.shape("WBL", "SBS", "SZS");
 		recipe.setIngredient('S', Material.STONE);
 		recipe.setIngredient('W', Material.WATER_BUCKET);
 		recipe.setIngredient('L', Material.LAVA_BUCKET);
 		recipe.setIngredient('B', Material.SNOW_BLOCK);
+		recipe.setIngredient('Z', Material.ZOMBIE_HEAD);
 		
 		
 		return recipe;
@@ -57,14 +61,41 @@ public class OracleFigure extends PlaceableItem{
 	
 	@EventHandler
 	public void onPlayerInteractAtEntity (PlayerInteractAtEntityEvent event) {
-//		KingdomPoint point = new KingdomPoint(event.getRightClicked().getLocation());
-//		if (isItemEntity(event.getRightClicked()) && event.getRightClicked().getWorld().getTime() > 12000 && !plugin.getSiegeHandler().isSiegeAtPoint(point) && KingdomHandler.getInstance().getKingdom(point).isOwner(event.getPlayer().getUniqueId())) {
-//			event.getPlayer().sendMessage("[Oracle Figure] The darkness is rising over " + KingdomHandler.getInstance().getKingdom(point).getName() + "!");
-//			plugin.getSiegeHandler().startSiege(point);
-//		}
 		if (isItemEntity(event.getRightClicked())) {
-			event.getPlayer().getWorld().setStorm(!event.getPlayer().getWorld().hasStorm());
-			event.getPlayer().sendMessage("I feel that the weather will change very soon!");
+			Material block = event.getRightClicked().getLocation().add(0, -1, 0).getBlock().getType();
+			if (block.equals(Material.NETHERRACK)) {
+				KingdomPoint point = new KingdomPoint(event.getRightClicked().getLocation());
+				if (plugin.getSiegeHandler().isSiegeAtPoint(point)) {
+					event.getPlayer().sendMessage("[Oracle Figure] Why are you even asking me? You can see that " + KingdomHandler.getInstance().getKingdom(point).getName() + " is getting invaded!");
+				}
+				else if (event.getRightClicked().getWorld().getTime() < 12000) {
+					event.getPlayer().sendMessage("[Oracle Figure] The sun is shining. Why would anyone invade you?");
+				}
+				else if (KingdomHandler.getInstance().getKingdom(point).isOwner(event.getPlayer().getUniqueId())) {
+					event.getPlayer().sendMessage("[Oracle Figure] I will only tell the owner about the fate of their kingdom.");
+				}
+				else {
+					event.getPlayer().sendMessage("[Oracle Figure] The darkness is rising over " + KingdomHandler.getInstance().getKingdom(point).getName() + "!");
+					plugin.getSiegeHandler().startSiege(point);
+				}
+
+			}
+			else {
+				event.getPlayer().getWorld().setStorm(!event.getPlayer().getWorld().hasStorm());
+				event.getPlayer().sendMessage("[Oracle Figure] I feel that the weather will change very soon!");
+			}
+		}
+	}
+
+	@Override
+	protected void onPlaceItem(Player player, ArmorStand entity) {
+		super.onPlaceItem(player, entity);
+		Material block = entity.getLocation().add(0, -1, 0).getBlock().getType();
+		if (block == Material.NETHERRACK) {
+			player.sendMessage("[Oracle Figure] People say I can predict monster invasions.");
+		}
+		else {
+			player.sendMessage("[Oracle Figure] It ain't much, but I'm pretty good at telling the weather.");
 		}
 	}
 

@@ -21,7 +21,7 @@ import at.jojokobi.mcutil.item.ItemHandler;
 
 public class MagicTorch extends CustomTool{
 	
-	private BlockyKingdomPlugin plugin;
+	private final BlockyKingdomPlugin plugin;
 	
 	public static final String NAME = "Magic Torch";
 	public static final String IDENTIFIER = "magic_torch";
@@ -39,7 +39,7 @@ public class MagicTorch extends CustomTool{
 		setSpeed(-1);
 		setRepairMaterial(Material.FLINT);
 		ItemHandler.addCustomItem(this);
-		Bukkit.getScheduler().runTask(plugin, () -> registerRecipe());
+		Bukkit.getScheduler().runTask(plugin, this::registerRecipe);
 	}
 	
 	@Override

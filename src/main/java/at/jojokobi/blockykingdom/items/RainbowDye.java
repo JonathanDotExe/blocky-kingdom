@@ -21,7 +21,7 @@ public class RainbowDye extends CustomItem{
 	public static final short META = 1;
 	public static final Material ITEM = Material.GHAST_TEAR;
 
-	private EntityHandler handler;
+	private final EntityHandler handler;
 	
 	public RainbowDye(EntityHandler handler) {
 		super(BlockyKingdomPlugin.BLOCKY_KINGDOM_NAMESPACE, IDENTIFIER);

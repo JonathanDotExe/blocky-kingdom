@@ -33,14 +33,14 @@ import at.jojokobi.mcutil.item.ItemHandler;
 
 public class FloatingWand extends CustomTool {
 
-	private BlockyKingdomPlugin plugin;
+	private final BlockyKingdomPlugin plugin;
 
 	public static final String NAME = "Floating Wand";
 	public static final String IDENTIFIER = "floating_wand";
 	public static final short META = 13;
 	public static final Material ITEM = Material.IRON_SHOVEL;
 	
-	private Map<UUID, FlyingInformation> players = new HashMap <>();
+	private final Map<UUID, FlyingInformation> players = new HashMap <>();
 
 	public FloatingWand(BlockyKingdomPlugin plugin) {
 		super(BlockyKingdomPlugin.BLOCKY_KINGDOM_NAMESPACE, IDENTIFIER);
@@ -82,37 +82,13 @@ public class FloatingWand extends CustomTool {
 	public boolean useItem(ItemStack item, Player player) {
 		if (player.getCooldown(item.getType()) <= 0) {
 			CharacterStats stats = StatHandler.getInstance().getStats(player).getCharacterStats();
-//			if (player.isSprinting()) {
-//				Vector velocity = player.getLocation().getDirection();
-//				if (velocity.lengthSquared() != 0) {
-//					velocity.normalize();
-//					velocity.multiply(1 + stats.getMagic()/5.0);
-//				}
-//				player.setVelocity(velocity);
-//			}
-//			else {
 				FlyingInformation state = players.get(player.getUniqueId());
 				if (state == null) {
-//					players.put(player.getUniqueId(), new FlyingInformation(System.currentTimeMillis() + 3000, true));
-//					player.setVelocity(player.getVelocity().setY(stats.getMagic()/5.0));
-//				}
-//				else if (state.getUp()) {
 					players.put(player.getUniqueId(), new FlyingInformation(System.currentTimeMillis() + 500 * stats.getMagic()));
 				}
 				else {
 					players.remove(player.getUniqueId());
 				}
-//				if (player.hasPotionEffect(PotionEffectType.LEVITATION) && player.getPotionEffect(PotionEffectType.LEVITATION).getAmplifier() == 255) {
-//					player.removePotionEffect(PotionEffectType.LEVITATION);
-//				}
-//				else if (player.hasPotionEffect(PotionEffectType.LEVITATION)) {
-//					int duration = stats.getMagic() * 20 + 40;
-//					player.addPotionEffect(new PotionEffect(PotionEffectType.LEVITATION, duration, 255), true);
-//				}
-//				else {
-//					player.addPotionEffect(new PotionEffect(PotionEffectType.LEVITATION, 60, Math.max(1,  2 + stats.getMagic())), true);
-//				}
-//			}
 			return true;
 		}
 		return false;
@@ -135,16 +111,7 @@ public class FloatingWand extends CustomTool {
 					velocity = player.getVelocity().multiply(0.99);
 					velocity.setY(0);
 				}
-				
-//				if (state.getUp()) {
-//					velocity.setY(stats.getMagic()/10.0 * 3);
-//				}
-//				else if (player.isSprinting()) {
-//					velocity = player.getLocation().getDirection().setY(0);
-//				}
-//				else {
-//					velocity = new Vector(0, 0, 0);
-//				}
+
 				player.setVelocity(velocity);
 				if (event.getTo().getY() > 256) {
 					World dimWorld = plugin.getDimensionHandler().getDimensionWorld(event.getPlayer().getWorld(), HeavenDimension.getInstance());
@@ -167,21 +134,6 @@ public class FloatingWand extends CustomTool {
 	public void onPlayerQuit (PlayerQuitEvent event) {
 		players.remove(event.getPlayer().getUniqueId());
 	}
-	
-//	@EventHandler
-//	public void onPlayerMove (PlayerMoveEvent event) {
-//		Player player = event.getPlayer();
-//		if (player.hasPotionEffect(PotionEffectType.LEVITATION) && isItem (player.getInventory().getItemInMainHand())) {
-//			Vector velocity = player.getVelocity().clone();
-//			double y = velocity.getY();
-//			velocity.setY(0);
-//			if (velocity.lengthSquared() != 0) {
-//				velocity.normalize().multiply(2);
-//				velocity.setY(y);
-//				player.setVelocity(velocity);
-//			}
-//		}
-//	}
 
 	@Override
 	public boolean hit(ItemStack item, Entity damager, Entity defender) {
@@ -192,7 +144,7 @@ public class FloatingWand extends CustomTool {
 
 class FlyingInformation {
 	
-	private long expirationTimestamp;
+	private final long expirationTimestamp;
 	
 	public FlyingInformation (long timestamp) {
 		this.expirationTimestamp = timestamp;

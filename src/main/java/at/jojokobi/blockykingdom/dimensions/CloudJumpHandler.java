@@ -1,13 +1,11 @@
 package at.jojokobi.blockykingdom.dimensions;
 
 import java.util.HashSet;
+import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
 
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.Particle;
-import org.bukkit.World;
+import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -35,24 +33,17 @@ public class CloudJumpHandler implements Listener {
 		return instance;
 	}
 
-	private Set<UUID> jumping = new HashSet<>();
+	private final Set<UUID> jumping = new HashSet<>();
 
 	@EventHandler
 	public void onPlayerMove(PlayerMoveEvent event) {
 		Player player = event.getPlayer();
 		// Jump Particles
 		if (jumping.contains(player.getUniqueId())) {
-			player.getWorld().spawnParticle(Particle.EFFECT, player.getEyeLocation(), 10);
-//			
-//			Vector velocity = player.getVelocity();
-//			double y = velocity.getY();
-//			velocity.setY(0);
-//			if (velocity.lengthSquared() != 0.0) {
-//				velocity.normalize();
-//				velocity.multiply(2);
-//			}
-//			velocity.setY(y);
-//			player.setVelocity(velocity);
+			Random random = new Random();
+			for (int i = 0; i < 10; i++) {
+				player.getWorld().spawnParticle(Particle.EFFECT, player.getEyeLocation(), 1, new Particle.Spell(Color.fromARGB(255, random.nextInt(256), random.nextInt(256), random.nextInt(256)), 1.0f));
+			}
 			// Remove
 			if (event.getPlayer().getLocation().subtract(0, 0.1, 0).getBlock().getType().isSolid()) {
 				player.setFallDistance(0);
@@ -64,7 +55,6 @@ public class CloudJumpHandler implements Listener {
 				JojokobiUtilPlugin util = JavaPlugin.getPlugin(JojokobiUtilPlugin.class);
 				World dimWorld = util.getDimensionHandler().getDimensionWorld(event.getPlayer().getWorld(), HeavenDimension.getInstance());
 				if (dimWorld != null) {
-					System.out.println("Teleporting to " + dimWorld.getName());
 					Location place = new Location(dimWorld, player.getLocation().getX(), 150, player.getLocation().getZ());
 					place.setY(place.getWorld().getHighestBlockYAt(place));
 					if (place.getBlockY() <= place.getWorld().getMinHeight()) {

@@ -27,7 +27,7 @@ public class Cloud extends CustomItem {
 	public static final short META = 3;
 	public static final Material ITEM = Material.GHAST_TEAR;
 	
-	private Plugin plugin;
+	private final Plugin plugin;
 
 	public Cloud(Plugin plugin) {
 		super(BlockyKingdomPlugin.BLOCKY_KINGDOM_NAMESPACE, IDENTIFIER);
@@ -37,7 +37,7 @@ public class Cloud extends CustomItem {
 		setMaterial(ITEM);
 		ItemHandler.addCustomItem(this);
 		setMaxStackSize(0);
-		Bukkit.getScheduler().runTask(plugin, () -> registerRecipe());
+		Bukkit.getScheduler().runTask(plugin, this::registerRecipe);
 	}
 	
 	@Override

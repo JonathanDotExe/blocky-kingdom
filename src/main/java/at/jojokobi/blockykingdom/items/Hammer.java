@@ -17,7 +17,7 @@ import at.jojokobi.mcutil.item.ItemHandler;
 
 public class Hammer extends CustomTool{
 
-	private BlockyKingdomPlugin plugin;
+	private final BlockyKingdomPlugin plugin;
 	
 	public static final String NAME = "Hammer";
 	public static final String IDENTIFIER = "hammer";
@@ -35,7 +35,7 @@ public class Hammer extends CustomTool{
 		setMaxDurability(372);
 		setRepairMaterial(Material.IRON_INGOT);
 		ItemHandler.addCustomItem(this);
-		Bukkit.getScheduler().runTask(plugin, () -> registerRecipe());
+		Bukkit.getScheduler().runTask(plugin, this::registerRecipe);
 	}
 	
 	@Override

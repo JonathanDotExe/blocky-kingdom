@@ -24,13 +24,13 @@ public class CursedFigure extends PlaceableItem{
 	
 	private static final Vector[] GHOST_SPAWNS = {new Vector(-20, 0, 0), new Vector(20, 0, 0), new Vector(0, 0, -20), new Vector(0, 0, 20)};
 
-	private BlockyKingdomPlugin plugin;
+	private final BlockyKingdomPlugin plugin;
 	
 	public static final String NAME = "Cursed Figure";
 	public static final String IDENTIFIER = "cursed_figure";
 	public static final short META = 3;
 	public static final Material ITEM = Material.IRON_SHOVEL;
-	private EntityHandler entityHandler;
+	private final EntityHandler entityHandler;
 
 	public CursedFigure(BlockyKingdomPlugin plugin, EntityHandler entityHandler) {
 		super(BlockyKingdomPlugin.BLOCKY_KINGDOM_NAMESPACE, IDENTIFIER);
@@ -41,7 +41,7 @@ public class CursedFigure extends PlaceableItem{
 		setMaterial(ITEM);
 		setRotation(Rotation.CARDINAL);
 		ItemHandler.addCustomItem(this);
-		Bukkit.getScheduler().runTask(plugin, () -> registerRecipe());
+		Bukkit.getScheduler().runTask(plugin, this::registerRecipe);
 	}
 	
 	@Override

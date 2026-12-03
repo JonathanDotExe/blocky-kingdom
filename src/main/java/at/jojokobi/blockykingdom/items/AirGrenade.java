@@ -43,7 +43,7 @@ public class AirGrenade extends CustomItem{
 		setMaterial(ITEM);
 		setMaxStackSize(0);
 		ItemHandler.addCustomItem(this);
-		Bukkit.getScheduler().runTask(plugin, () -> registerRecipe());
+		Bukkit.getScheduler().runTask(plugin, this::registerRecipe);
 	}
 	
 	@Override

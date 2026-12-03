@@ -29,7 +29,7 @@ import at.jojokobi.mcutil.item.ItemHandler;
 
 public class ThunderWand extends CustomTool{
 	
-	private BlockyKingdomPlugin plugin;
+	private final BlockyKingdomPlugin plugin;
 	
 	public static final String NAME = "Thunder Wand";
 	public static final String IDENTIFIER = "thunder_wand";
@@ -47,7 +47,7 @@ public class ThunderWand extends CustomTool{
 		setMaxDurability(256);
 		setRepairMaterial(Material.DISPENSER);
 		ItemHandler.addCustomItem(this);
-		Bukkit.getScheduler().runTask(plugin, () -> registerRecipe());
+		Bukkit.getScheduler().runTask(plugin, this::registerRecipe);
 	}
 	
 	@Override

@@ -54,7 +54,7 @@ public class FireWand extends CustomTool{
 
 	@Override
 	public boolean useItem(ItemStack item, Player player) {
-		Fireball ball = (Fireball) player.launchProjectile(Fireball.class);
+		Fireball ball = player.launchProjectile(Fireball.class);
 		ball.setYield(1 + StatHandler.getInstance().getStats(player).getCharacterStats().getMagic() * 0.15f);
 		ball.setDirection(ball.getAcceleration().normalize().multiply(StatHandler.getInstance().getStats(player).getCharacterStats().getMagic()));
 		ball.setMetadata(NO_EXPLODE, new FixedMetadataValue(plugin, true));

@@ -13,6 +13,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.Recipe;
+import org.bukkit.inventory.RecipeChoice;
 import org.bukkit.inventory.ShapedRecipe;
 
 import at.jojokobi.blockykingdom.BlockyKingdomPlugin;
@@ -21,14 +22,14 @@ import at.jojokobi.mcutil.item.ItemHandler;
 
 public class GrapplingHook extends CustomTool{
 
-	private BlockyKingdomPlugin plugin;
+	private final BlockyKingdomPlugin plugin;
 	
 	public static final String NAME = "Grappling Hook";
 	public static final String IDENTIFIER = "grappling_hook";
 	public static final short META = 4;
 	public static final Material ITEM = Material.IRON_SWORD;
 	
-	private List<ShotHook> hooks = new ArrayList<>();
+	private final List<ShotHook> hooks = new ArrayList<>();
 
 	public GrapplingHook(BlockyKingdomPlugin plugin) {
 		super(BlockyKingdomPlugin.BLOCKY_KINGDOM_NAMESPACE, IDENTIFIER);
@@ -39,7 +40,7 @@ public class GrapplingHook extends CustomTool{
 		setMaxDurability(321);
 		setRepairMaterial(Material.BOW);
 		ItemHandler.addCustomItem(this);
-		Bukkit.getScheduler().runTask(plugin, () -> registerRecipe());
+		Bukkit.getScheduler().runTask(plugin, this::registerRecipe);
 	}
 	
 	@Override
@@ -47,7 +48,17 @@ public class GrapplingHook extends CustomTool{
 		ShapedRecipe recipe = new ShapedRecipe (new NamespacedKey(plugin, getIdentifier()), createItem());
 		recipe.shape("IPI", "WSW", "WBW");
 		recipe.setIngredient('I', Material.IRON_INGOT);
-		recipe.setIngredient('W', Material.OAK_PLANKS);
+		recipe.setIngredient('W', new RecipeChoice.MaterialChoice(
+				Material.OAK_PLANKS,
+				Material.SPRUCE_PLANKS,
+				Material.BIRCH_PLANKS,
+				Material.JUNGLE_PLANKS,
+				Material.ACACIA_PLANKS,
+				Material.DARK_OAK_PLANKS,
+				Material.MANGROVE_PLANKS,
+				Material.CHERRY_PLANKS,
+				Material.PALE_OAK_PLANKS
+		));
 		recipe.setIngredient('P', Material.IRON_PICKAXE);
 		recipe.setIngredient('S', Material.STRING);
 		recipe.setIngredient('B', Material.BOW);
@@ -57,7 +68,7 @@ public class GrapplingHook extends CustomTool{
 	@Override
 	public boolean useItem(ItemStack item, Player player) {
 		boolean shot = false;
-		if (!hooks.stream().anyMatch((hook) -> hook.getSnowball().getShooter().equals(player))) {
+		if (hooks.stream().noneMatch((hook) -> player.equals(hook.getSnowball().getShooter()))) {
 			shot = true;
 			Snowball ball = player.launchProjectile(Snowball.class);
 			ShotHook hook = new ShotHook(ball.getLocation().clone(), ball.getVelocity().clone(), ball);

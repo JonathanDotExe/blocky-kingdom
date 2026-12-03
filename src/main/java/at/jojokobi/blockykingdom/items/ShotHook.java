@@ -7,9 +7,9 @@ import org.bukkit.util.Vector;
 
 public class ShotHook {
 
-	private Location startLocation;
-	private Vector velocity;
-	private Snowball snowball;
+	private final Location startLocation;
+	private final Vector velocity;
+	private final Snowball snowball;
 	
 	public ShotHook(Location startLocation, Vector velocity, Snowball snowball) {
 		super();

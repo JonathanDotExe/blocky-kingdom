@@ -15,7 +15,7 @@ import at.jojokobi.mcutil.item.ItemHandler;
 
 public class Smasher extends CustomTool{
 
-	private BlockyKingdomPlugin plugin;
+	private final BlockyKingdomPlugin plugin;
 	
 	public static final String NAME = "Smasher";
 	public static final String IDENTIFIER = "smasher";
@@ -33,7 +33,7 @@ public class Smasher extends CustomTool{
 		setMaxDurability(251);
 		setRepairMaterial(Material.IRON_INGOT);
 		ItemHandler.addCustomItem(this);
-		Bukkit.getScheduler().runTask(plugin, () -> registerRecipe());
+		Bukkit.getScheduler().runTask(plugin, this::registerRecipe);
 	}
 	
 	@Override

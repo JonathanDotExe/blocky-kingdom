@@ -17,6 +17,7 @@ import org.bukkit.event.player.PlayerInteractAtEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.Recipe;
+import org.bukkit.inventory.RecipeChoice;
 import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.Vector;
@@ -57,7 +58,7 @@ public class EconomicFigure extends PlaceableItem{
 		setMaterial(ITEM);
 		setRotation(Rotation.CARDINAL);
 		ItemHandler.addCustomItem(this);
-		Bukkit.getScheduler().runTask(plugin, () -> registerRecipe());
+		Bukkit.getScheduler().runTask(plugin, this::registerRecipe);
 	}
 	
 	@Override
@@ -65,7 +66,17 @@ public class EconomicFigure extends PlaceableItem{
 		ShapedRecipe recipe = new ShapedRecipe (new NamespacedKey(plugin, getIdentifier()), createItem());
 		recipe.shape(" G ", "SWS", "SSS");
 		recipe.setIngredient('S', Material.STONE);
-		recipe.setIngredient('W', Material.OAK_WOOD);
+		recipe.setIngredient('W', new RecipeChoice.MaterialChoice(
+				Material.OAK_LOG,
+				Material.SPRUCE_LOG,
+				Material.BIRCH_LOG,
+				Material.JUNGLE_LOG,
+				Material.ACACIA_LOG,
+				Material.DARK_OAK_LOG,
+				Material.MANGROVE_LOG,
+				Material.CHERRY_LOG,
+				Material.PALE_OAK_LOG
+		));
 		recipe.setIngredient('G', Material.GOLD_INGOT);
 		return recipe;
 	}

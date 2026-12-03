@@ -550,12 +550,12 @@ building:
     x: 1
     y: 3
     z: 1
-    block: minecraft:chain[axis=y,waterlogged=false]
+    block: minecraft:iron_chain[axis=y,waterlogged=false]
   - ==: at.jojokobi.mcutil.building.BuildingBlock
     x: 1
     y: 3
     z: 5
-    block: minecraft:chain[axis=y,waterlogged=false]
+    block: minecraft:iron_chain[axis=y,waterlogged=false]
   - ==: at.jojokobi.mcutil.building.BuildingBlock
     x: 1
     y: 3
@@ -775,12 +775,12 @@ building:
     x: 2
     y: 3
     z: 10
-    block: minecraft:chain[axis=y,waterlogged=false]
+    block: minecraft:iron_chain[axis=y,waterlogged=false]
   - ==: at.jojokobi.mcutil.building.BuildingBlock
     x: 2
     y: 3
     z: 13
-    block: minecraft:chain[axis=y,waterlogged=false]
+    block: minecraft:iron_chain[axis=y,waterlogged=false]
   - ==: at.jojokobi.mcutil.building.BuildingBlock
     x: 2
     y: 4

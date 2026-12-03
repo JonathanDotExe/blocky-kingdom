@@ -15,7 +15,7 @@ import at.jojokobi.mcutil.item.ItemHandler;
 
 public class Katana extends CustomTool{
 	
-	private BlockyKingdomPlugin plugin;
+	private final BlockyKingdomPlugin plugin;
 	
 	public static final String NAME = "Katana";
 	public static final String IDENTIFIER = "katana";
@@ -33,7 +33,7 @@ public class Katana extends CustomTool{
 		setMaxDurability(251);
 		setRepairMaterial(Material.IRON_INGOT);
 		ItemHandler.addCustomItem(this);
-		Bukkit.getScheduler().runTask(plugin, () -> registerRecipe());
+		Bukkit.getScheduler().runTask(plugin, this::registerRecipe);
 	}
 	
 	@Override

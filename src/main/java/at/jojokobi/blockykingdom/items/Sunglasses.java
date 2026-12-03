@@ -23,7 +23,7 @@ public class Sunglasses extends CustomItem {
 	public static final short META = 15;
 	public static final Material ITEM = Material.IRON_SHOVEL;
 	
-	private Plugin plugin;
+	private final Plugin plugin;
 
 	public Sunglasses(Plugin plugin) {
 		super(BlockyKingdomPlugin.BLOCKY_KINGDOM_NAMESPACE, IDENTIFIER);

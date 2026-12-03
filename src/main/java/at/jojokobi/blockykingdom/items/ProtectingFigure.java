@@ -23,7 +23,7 @@ import at.jojokobi.mcutil.item.Rotation;
 
 public class ProtectingFigure extends PlaceableItem{
 	
-	private BlockyKingdomPlugin plugin;
+	private final BlockyKingdomPlugin plugin;
 	
 	public static final String NAME = "Protected Figure";
 	public static final String IDENTIFIER = "protecting_figure";
@@ -38,7 +38,7 @@ public class ProtectingFigure extends PlaceableItem{
 		setMaterial(ITEM);
 		setRotation(Rotation.CARDINAL);
 		ItemHandler.addCustomItem(this);
-		Bukkit.getScheduler().runTask(plugin, () -> registerRecipe());
+		Bukkit.getScheduler().runTask(plugin, this::registerRecipe);
 		
 		//Loop
 		Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, () -> {
@@ -46,7 +46,7 @@ public class ProtectingFigure extends PlaceableItem{
 				for (Entity e : world.getEntities()) {
 					if (isItemEntity(e)) {
 						//Knockback
-						for (Entity entity : e.getNearbyEntities(10, 10, 10)) {
+						for (Entity entity : e.getNearbyEntities(5, 5, 5)) {
 							if (e.getVehicle() != entity && entity.getLocation().distanceSquared(e.getLocation()) < 100) {
 								Vector dir = entity.getLocation().subtract(e.getLocation()).toVector();
 								if (dir.lengthSquared() != 0) {

@@ -30,16 +30,10 @@ public class GoblinKnife extends CustomTool{
 		setMaxDurability(251);
 		setRepairMaterial(Material.IRON_INGOT);
 		ItemHandler.addCustomItem(this);
-//		Bukkit.getScheduler().runTask(plugin, () -> registerRecipe());
 	}
-	
+
 	@Override
 	public Recipe getRecipe() {
-//		ShapedRecipe recipe = new ShapedRecipe (new NamespacedKey(plugin, getIdentifier()), createItem());
-//		recipe.shape("  I", "NI ", "SN ");
-//		recipe.setIngredient('I', Material.IRON_INGOT);
-//		recipe.setIngredient('N', Material.IRON_NUGGET);
-//		recipe.setIngredient('S', Material.STICK);
 		return null;
 	}
 

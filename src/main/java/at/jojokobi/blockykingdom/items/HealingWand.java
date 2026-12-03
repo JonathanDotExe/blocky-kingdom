@@ -25,7 +25,7 @@ import at.jojokobi.mcutil.item.ItemHandler;
 
 public class HealingWand extends CustomTool{
 	
-	private BlockyKingdomPlugin plugin;
+	private final BlockyKingdomPlugin plugin;
 	
 	public static final String NAME = "Healing Wand";
 	public static final String IDENTIFIER = "healing_wand";
@@ -41,7 +41,7 @@ public class HealingWand extends CustomTool{
 		setMaxDurability(256);
 		setRepairMaterial(Material.GLISTERING_MELON_SLICE);
 		ItemHandler.addCustomItem(this);
-		Bukkit.getScheduler().runTask(plugin, () -> registerRecipe());
+		Bukkit.getScheduler().runTask(plugin, this::registerRecipe);
 	}
 	
 	@Override

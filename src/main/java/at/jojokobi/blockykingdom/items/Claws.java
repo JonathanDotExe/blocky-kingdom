@@ -43,7 +43,7 @@ public class Claws extends CustomTool{
 		setMaxDurability(251);
 		setRepairMaterial(Material.IRON_BLOCK);
 		ItemHandler.addCustomItem(this);
-		Bukkit.getScheduler().runTask(plugin, () -> registerRecipe());
+		Bukkit.getScheduler().runTask(plugin, this::registerRecipe);
 	}
 	
 	@EventHandler

@@ -24,7 +24,7 @@ import at.jojokobi.mcutil.item.ItemHandler;
 
 public class DoubleBow extends CustomTool{
 
-	private BlockyKingdomPlugin plugin;
+	private final BlockyKingdomPlugin plugin;
 	
 	public static final String NAME = "Double Bow";
 	public static final String IDENTIFIER = "double_bow";
@@ -40,7 +40,7 @@ public class DoubleBow extends CustomTool{
 		setMaxDurability(385);
 		setRepairMaterial(Material.BOW);
 		ItemHandler.addCustomItem(this);
-		Bukkit.getScheduler().runTask(plugin, () -> registerRecipe());
+		Bukkit.getScheduler().runTask(plugin, this::registerRecipe);
 	}
 	
 	@Override

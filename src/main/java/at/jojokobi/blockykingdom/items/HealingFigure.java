@@ -26,7 +26,7 @@ import at.jojokobi.mcutil.item.Rotation;
 
 public class HealingFigure extends PlaceableItem{
 	
-	private BlockyKingdomPlugin plugin;
+	private final BlockyKingdomPlugin plugin;
 	
 	public static final String NAME = "Healing Figure";
 	public static final String IDENTIFIER = "healing_figure";
@@ -41,7 +41,7 @@ public class HealingFigure extends PlaceableItem{
 		setMaterial(ITEM);
 		setRotation(Rotation.CARDINAL);
 		ItemHandler.addCustomItem(this);
-		Bukkit.getScheduler().runTask(plugin, () -> registerRecipe());
+		Bukkit.getScheduler().runTask(plugin, this::registerRecipe);
 		
 		//Loop
 		Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, () -> {
@@ -70,20 +70,6 @@ public class HealingFigure extends PlaceableItem{
 		recipe.setIngredient('G', Material.GHAST_TEAR);		
 		
 		return recipe;
-	}
-	
-	@Override
-	public void spawnDrops(Location place) {
-		place.getWorld().dropItemNaturally(place, createItem());
-	}
-	
-	@EventHandler
-	public void onPlayerInteractAtEntity (PlayerInteractAtEntityEvent event) {
-//		KingdomPoint point = new KingdomPoint(event.getRightClicked().getLocation());
-//		if (isItemEntity(event.getRightClicked()) && event.getRightClicked().getWorld().getTime() > 12000 && !plugin.getSiegeHandler().isSiegeAtPoint(point) && KingdomHandler.getInstance().getKingdom(point).isOwner(event.getPlayer().getUniqueId())) {
-//			event.getPlayer().sendMessage("[Oracle Figure] The darkness is rising over " + KingdomHandler.getInstance().getKingdom(point).getName() + "!");
-//			plugin.getSiegeHandler().startSiege(point);
-//		}
 	}
 
 	@EventHandler

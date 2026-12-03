@@ -28,7 +28,7 @@ public class GoblinCharm extends CustomItem {
 	public static final short META = 8;
 	public static final Material ITEM = Material.GHAST_TEAR;
 
-	private Plugin plugin;
+	private final Plugin plugin;
 
 	public GoblinCharm(Plugin plugin) {
 		super(BlockyKingdomPlugin.BLOCKY_KINGDOM_NAMESPACE, IDENTIFIER);
@@ -41,7 +41,7 @@ public class GoblinCharm extends CustomItem {
 
 		// Leather Recipe
 		this.plugin = plugin;
-		Bukkit.getScheduler().runTask(plugin, () -> registerRecipe());
+		Bukkit.getScheduler().runTask(plugin, this::registerRecipe);
 	}
 
 	@EventHandler

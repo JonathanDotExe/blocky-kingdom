@@ -16,7 +16,7 @@ import at.jojokobi.mcutil.item.ItemHandler;
 
 public class Dagger extends CustomTool{
 
-	private BlockyKingdomPlugin plugin;
+	private final BlockyKingdomPlugin plugin;
 	
 	public static final String NAME = "Dagger";
 	public static final String IDENTIFIER = "dagger";
@@ -34,7 +34,7 @@ public class Dagger extends CustomTool{
 		setMaxDurability(182);
 		setRepairMaterial(Material.IRON_INGOT);
 		ItemHandler.addCustomItem(this);
-		Bukkit.getScheduler().runTask(plugin, () -> registerRecipe());
+		Bukkit.getScheduler().runTask(plugin, this::registerRecipe);
 	}
 	
 	@Override
